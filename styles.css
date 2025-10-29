@@ -1,0 +1,66 @@
+ :root {
+    --gap: 10px;
+    --page-pad: 10px;
+  }
+
+  html, body { height: 100%; margin: 0; }
+  body { font-family: system-ui, sans-serif; background: #fff; color: #111; }
+
+  /* One screen, no scrolling */
+  #app {
+    height: 100svh;        /* small viewport height, avoids iOS URL bar jump */
+    padding: var(--page-pad);
+    display: grid;
+    grid-template-rows: auto 1fr auto auto; /* net, choices, status, next btn */
+    gap: var(--gap);
+    overflow: hidden;
+  }
+
+  /* Net area */
+  #net-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* cap the net to at most ~42% of the screen height */
+    max-height: 42svh;
+    min-height: 28svh;   /* keeps it visible on tall phones */
+    overflow: hidden;
+  }
+  #net {
+    width: min(92vw, 560px);
+    height: auto;
+    display: block;
+  }
+
+  /* Choices grid: 2×2 + 1 centred on its own row */
+  #choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 1fr;
+    gap: var(--gap);
+    align-content: start;
+    justify-items: center;
+    overflow: hidden;
+  }
+  #choices .choice {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    max-width: 240px;        /* cap on tablets */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  /* make the 5th option span full width and centre it */
+  #choices .choice:nth-child(5) {
+    grid-column: 1 / -1;
+    width: min(60vw, 320px);
+    justify-self: center;
+  }
+
+  #status { text-align: center; font-weight: 600; min-height: 1.6em; margin: 0; }
+  #next { width: 100%; padding: 10px 14px; font-size: 16px; border-radius: 10px; }
